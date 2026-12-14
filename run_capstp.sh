@@ -9,7 +9,7 @@ export MKL_NUM_THREADS=2
 DATASETS=(Set5 Set14 B100 Urban100)
 COUNTS=(5 14 100 100)
 for i in "${!DATASETS[@]}"; do
-  "$PYTHON" -u experiments/pgd_components/run.py \
+  "$PYTHON" -u CAPSTP.py \
     --gpu "$GPU" --config "configs/test_attack/test-${DATASETS[$i]}-attack.yaml" \
     --methods "$MODE" --sources liif lte aliif lmf \
     --start 0 --end "${COUNTS[$i]}" \
