@@ -1,0 +1,17 @@
+test_dataset:
+  dataset:
+    name: image-folder
+    args:
+      root_path: ./load/benchmark/Set14/LR_bicubic/X4
+  wrapper:
+    name: sr-attack
+    args:
+      cell: 2
+
+
+attack_setting:
+  alpha: 0.031372549
+  flow_alpha: 0.08
+  num_iters: 50
+  query_number: 4
+

@@ -1,0 +1,10 @@
+# Install a CUDA-compatible torch/torchvision pair separately first.
+numpy<2
+Pillow
+PyYAML
+tqdm
+opencv-python
+tensorboardX
+lpips
+scipy
+scikit-image

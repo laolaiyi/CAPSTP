@@ -1,0 +1,17 @@
+test_dataset:
+  dataset:
+    name: image-folder
+    args:
+      root_path: ./load/benchmark/Urban100/HR
+  wrapper:
+    name: sr-attack-Urban100
+    args:
+      cell: 2
+
+
+attack_setting:
+  alpha: 0.031372549
+  flow_alpha: 0.08
+  num_iters: 50
+  query_number: 4
+
