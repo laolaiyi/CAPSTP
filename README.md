@@ -34,22 +34,31 @@ Download Set5, Set14, B100 (BSD100), and Urban100. Place each dataset in the
 location specified by `test_dataset.dataset.args.root_path` in its YAML file
 under `configs/test_attack/`, or update that field to point to your local files.
 
-## Run
+## Running STP and CAPSTP
 
-```bash
-bash run_capstp.sh 0 capstp
-bash run_capstp.sh 0 stp
-```
-
-The first argument selects the GPU. Each command runs the selected mode on
-all four datasets and saves results by mode and dataset. To test one image:
+Run `CAPSTP.py` from the repository root. For example, to run both methods
+on Set5 using LIIF as the source model:
 
 ```bash
 python CAPSTP.py --gpu 0 \
   --config configs/test_attack/test-Set5-attack.yaml \
-  --methods capstp --sources liif --start 0 --end 1 \
-  --seed 20261019 --scales 4 --output results/smoke
+  --methods stp capstp --sources liif --start 0 --end 5 \
+  --output results/set5-liif
 ```
 
-Use `--methods stp` to run STP only or `--methods stp capstp` to run both.
-Use a separate output directory for each configuration.
+| Argument | Description |
+| --- | --- |
+| `--gpu` | CUDA device index. |
+| `--config` | Dataset and attack configuration YAML. |
+| `--methods` | `stp` for STP-only, `capstp` for CAPSTP, or both as shown above. Default: `capstp`. |
+| `--sources` | Source models used to generate perturbed inputs. Choices: `liif`, `lte`, `aliif`, `lmf`. All four are selected by default and are always evaluated as target models. |
+| `--start`, `--end` | Zero-based image range, including start and excluding end. Set end to the dataset size for a full run. |
+| `--seed` | Random seed. Default: 42. |
+| `--scales` | Optional list of evaluation scales. Omit it to use the benchmark defaults. |
+| `--chunk` | Number of query coordinates processed per chunk. Default: 8192. |
+| `--output` | Directory for results. Use a separate directory for each configuration. |
+| `--validate-only` | Check the gradient implementation without running the full evaluation. |
+
+Perturbation budgets are configured in the YAML under `attack_setting`:
+`flow_alpha` controls the spatial perturbation budget, and `alpha` controls
+the additive perturbation budget used by CAPSTP.

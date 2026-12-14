@@ -79,7 +79,7 @@ def main():
     parser.add_argument('--end', type=int, default=100)
     parser.add_argument('--output', required=True)
     parser.add_argument('--chunk', type=int, default=8192)
-    parser.add_argument('--seed', type=int, default=20261018)
+    parser.add_argument('--seed', type=int, default=42, help='Random seed (default: 42)')
     parser.add_argument('--sources', nargs='+', choices=NAMES, default=NAMES)
     parser.add_argument('--scales', nargs='+', type=int, default=SCALES)
     parser.add_argument('--validate-only', action='store_true')
